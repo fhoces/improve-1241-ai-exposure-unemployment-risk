@@ -1,0 +1,15 @@
+name	value	place
+added_points	18.3	Text beside Figure 2, and Figure 2B, Model 3 minus Model 2
+rows	140274	Figure 2 caption
+r2_scores_alone	0.291	Figure 2B, Model 1
+r2_baseline	0.579	Figure 2B, Model 2
+r2_full	0.762	Figure 2B, Model 3
+pca_ten_share	0.96	SI section 4
+r2_acemoglu_autor	0.028	SI section 5, first table, Model 1
+r2_college	0.018	SI section 5, first table, Model 2
+r2_frey_osborne	0.001	SI section 5, first table, Model 3
+r2_arntz	0.107	SI section 5, first table, Model 4
+r2_degree_automation	0.023	SI section 5, first table, Model 5
+r2_sml	0.007	SI section 5, first table, Model 6
+r2_felten	0.012	SI section 5, first table, Model 7
+r2_webb	0.089	SI section 5, first table, Model 8

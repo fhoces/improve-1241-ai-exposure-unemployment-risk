@@ -1,0 +1,22 @@
+file	address	date	sha256	note
+risk/demoData_unemploymentRisk.csv	https://github.com/mrfrank8176/unemploymentRisk	2026-12-12	9d28d4bf58fdecc6553f49bc8c963c7987b4ccb2fa17a3e05aa7f2c67677ecb7	outcome, posted by the authors
+risk/demoData_automationByState.csv	https://github.com/mrfrank8176/unemploymentRisk	2026-12-12	0a9671a2eafe6dc5cbfebdcdca1b76b6294ad45f6291f3d7cc69acd05876efc4	not a regressor; read before the freeze to identify two columns
+aa/autoScores.csv	https://github.com/openai/GPTs-are-GPTs (data/autoScores.csv)	2026-12-10	c2b3dc544e717660dbfe63b8d932766290ff3a513e7b42efbd9347bafa6e6406	file of Eloundou et al.; used for Acemoglu and Autor, and Frey and Osborne
+arntz/Results_EL_occupations.xlsx	http://ftp.zew.de/pub/zew-docs/div/Results_EL_occupations.xlsx	2026-12-25	eb468139592d52543220b0e4b847f1e00d73834b2504e1697d64b7b83dd99906	Arntz, Gregory, Zierahn (2017)
+sml/SML_score.csv	data of Brynjolfsson, Mitchell and Rock (2018), copy in the package of census row 431 (AIlabour)	2026-12-25	677c9d4e68a63971850534bcbe14b6d7cfdd5aed43df4f4cbd2ab6d57c3e91e3	copy on file, origin stated
+felten/Simulation_Data_Results_Occupations.xls	data appendix of Felten, Raj and Seamans (2018), copy in the package of census row 431 (AIlabour)	2026-12-25	165afc1e9611dddf27a245adfa2a8b749c00835bf2aa248aae86e5ba7730b5dc	copy on file, origin stated
+crosswalk/isco_soc_crosswalk.xlsx	https://www.bls.gov/soc/isco_soc_crosswalk.xls; copy in the package of census row 431 (AIlabour)	2026-12-25	4395e4afd9da5555e0ede821ad32dd113e1f98a0515df486d3ea4cb7db81ab3c	BLS table; the copy on file in that package, not fetched
+webb/exposure_by_occ1990dd_lswt2010.csv	data page of Webb, linked from https://www.michaelwebb.co/	2026-12-10	c5652fd3f862948cb77d87f38aa8296137c51e028992ab54e57246a066e0a779	copy on file, census row 72
+webb/onet_to_occ1990dd.dta	data page of Webb, linked from https://www.michaelwebb.co/	2026-12-10	3f220be463ba062ebf9e85730c318e17e7948d290110322b0e86464e3999d3d4	copy on file, census row 72
+bls/national_M2016_dl.xlsx	https://www.bls.gov/oes/tables.htm (May 2016, national)	2026-12-25	6b5fccf8713c56dc9d93176906c73598511250f0eca93a11bfc38614a315ab3a	downloaded by a person
+onet/db_15_0.zip	https://www.onetcenter.org/dl_files/db_15_0.zip	2026-12-09	7f460ad768adff84109139cd1b54b72721b8c73bad5f154285a477bc9b2673fe	release of the year 2010
+onet/db_16_0.zip	https://www.onetcenter.org/dl_files/db_16_0.zip	2026-12-09	f486a1d2246c5540cb22523c0b625df823bf895ade2ab0decc29ec19bf68cd3a	release of the year 2011
+onet/db_17_0.zip	https://www.onetcenter.org/dl_files/db_17_0.zip	2026-12-09	45a841ba4c45041573c2032e123687317422e164d7669e13341a7e3f40f736fa	release of the year 2012
+onet/db_18_0.zip	https://www.onetcenter.org/dl_files/db_18_0.zip	2026-12-09	79c775c789c834f3aeadc6f124dea2cf0289774bf5990b03b831e266e2d4b149	release of the year 2013
+onet/db_19_0.zip	https://www.onetcenter.org/dl_files/db_19_0.zip	2026-12-25	ddeb2655510d4e1ac192497bbf7665a289852ba69c7b118d1077881b2e955cde	release of the year 2014
+onet/db_20_0.zip	https://www.onetcenter.org/dl_files/db_20_0.zip	2026-12-25	81e94b7a2956dd0382688a308c666a99fd67ebfcd52b6a6a83b467ac31dfc09f	release of the year 2015
+onet/db_21_0.zip	https://www.onetcenter.org/dl_files/database/db_21_0_text.zip	2026-12-25	f0456184c06c180088809ac0e54f01859778be8551c4850f4c955b7d1a3b56ed	release of the year 2016
+onet/db_22_0.zip	https://www.onetcenter.org/dl_files/database/db_22_0_text.zip	2026-12-25	77fb70cd5d469d6a82e37071e1dfdbcb734e0bc1582ffeba332848f41a170f72	release of the year 2017
+onet/db_23_0.zip	https://www.onetcenter.org/dl_files/database/db_23_0_text.zip	2026-12-25	ce9798ba7496c57490ad6524df921e7d4a277e7cf3ae06fcbcbbd2835a398bc1	release of the year 2018
+onet/db_24_0.zip	https://www.onetcenter.org/dl_files/database/db_24_0_text.zip	2026-12-25	daf2cdab39b65e1de4aa04ecbb1b8bdcbd92766a91807f735ece9704fa13d866	release of the year 2019
+onet/db_25_0.zip	https://www.onetcenter.org/dl_files/database/db_25_0_text.zip	2026-12-25	6a4b2448224f50686598f2dbdf91e4cac0a38e3c6bd588a3eb9f1957e4030f29	release of the year 2020

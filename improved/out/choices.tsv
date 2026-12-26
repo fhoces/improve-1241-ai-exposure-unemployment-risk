@@ -1,0 +1,15 @@
+choice	what the paper says	place	option used	why	variant reported
+estimator	"single linear model" in the text, "LASSO regression" in the captions, no penalty	Figure 2 and text beside it; SI section 5	least squares	the penalty is not stated; least squares needs no further choice	lasso with penalties 0.0001, 0.001, 0.01
+outcome	log10 unemployment risk	Figure 2B	log10 of the posted column, all rows, no weights	as printed	levels (a test)
+from occupations to a major group	not stated for the scores	SI equation 1 is the only stated aggregation (to states, by employment share)	mean weighted by national employment, May 2016	closest to the stated equation that public files allow without a download by hand. Figure 5A implies scores that differ by state or year inside a group; weights by state were not used	simple mean
+skill elements	knowledge, abilities, work activities and skills, 120 to 230 elements, between 0 and 1	SI section 4	the 161 elements with an importance rating, (x-1)/4	the four tables that the sentence names	none
+O*NET releases	each year from 2010 through 2020	SI section 4	15.0 for 2010, one release a year, 25.0 for 2020	the .0 release appears once a year	none
+level of the components	ten components hold 96 percent of the variation	SI section 4	components of simple group means by year	gives 95.1 percent; single occupations give 77.9	employment-weighted profiles; components of single occupations
+share with a bachelor's degree	fraction of workers with a bachelor's degree, national	Table 1 and text beside Figure 2	O*NET education category 6 alone, release of the year, employment weights	matches the authors' posted state file for management occupations	bachelor's degree or higher; simple mean
+Acemoglu and Autor; Frey and Osborne	scores taken from each study	Table 1	the columns in the public file of Eloundou et al.	a ready table by SOC occupation	none
+Arntz et al.	probability of computerization, 2016 paper	Table 1	occupation-based automation potential by ISCO group, authors' file of 2017, through the ISCO to SOC crosswalk	no table by occupation goes with the 2016 paper	model without this score
+degree of automation	O*NET, 2016	Table 1	Work Context 4.C.3.b.2, scale CX, release 21.0	the release of 2016	none
+suitability for machine learning	survey-based score	Table 1	the spread of the score within an occupation (sdmSML)	the authors' posted state file has the size of the spread, not of the mean	mean score (mSML)
+Webb; Felten et al.	scores taken from each study	Table 1	published percentiles by occupation; average weighted impact	the published files	none
+which scores are in the ensemble	11 rows in Model 1	Figure 2B	the 11; the education share is a control	as printed	none
+standardisation	all variables centred and standardised	Figure 2 caption	over the 140,274 rows; year, month and state dummies left as they are in least squares	no effect on R2	dummies standardised in the lasso

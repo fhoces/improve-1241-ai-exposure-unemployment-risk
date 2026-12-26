@@ -1,0 +1,13 @@
+variable	model1	model2	model3
+comp_use	0.1993		0.5307
+r_cog	-0.1255		-0.4569
+r_man	-0.1073		0.6397
+frey_osborne	-0.56		-0.3637
+arntz	0.9792		0.9315
+degree_automation	-0.0129		-0.1276
+sml	0.0657		0.0354
+felten	-0.7023		-0.6475
+webb_ai	1.2855		1.4778
+webb_robot	0.3083		1.2343
+webb_software	-0.7393		-1.0222
+college		0.2712	-0.2195

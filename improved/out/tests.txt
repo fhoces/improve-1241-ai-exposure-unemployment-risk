@@ -1,0 +1,3 @@
+missing file stops the run: PASSED
+changed byte stops the run: PASSED
+a tenth of the rows removed trips the row check: PASSED

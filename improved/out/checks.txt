@@ -1,0 +1,18 @@
+MAIN added points: ours 25.72, printed 18.3; band 17.57 to 19.03: FAILED; rounds to the printed digits: FAILED; rule in force: band: FAILED
+rows: ours 140274, printed 140274: PASSED
+r2_scores_alone: ours 0.3441, printed 0.291, within 4 percent: FAILED
+r2_baseline: ours 0.5617, printed 0.579, within 4 percent: PASSED
+r2_full: ours 0.8189, printed 0.762, within 4 percent: FAILED
+pca_ten_share: ours 0.9508, printed 0.960, within 4 percent: PASSED
+r2_acemoglu_autor: ours 0.0801, printed 0.028, within 4 percent: FAILED
+r2_college: ours 0.0222, printed 0.018, within 4 percent: FAILED
+r2_frey_osborne: ours 0.0128, printed 0.001, within 4 percent: FAILED
+r2_arntz: ours 0.0409, printed 0.107, within 4 percent: FAILED
+r2_degree_automation: ours 0.0293, printed 0.023, within 4 percent: FAILED
+r2_sml: ours 0.0006, printed 0.007, within 4 percent: FAILED
+r2_felten: ours 0.0428, printed 0.012, within 4 percent: FAILED
+r2_webb: ours 0.1016, printed 0.089, within 4 percent: FAILED
+DIAGNOSTIC 22 occupation effects with year, month and state: 0.8408; with the controls too: 0.8413
+DIAGNOSTIC most that any set of group scores can add to the baseline: 27.96 points
+DIAGNOSTIC placebo, 200 draws: mean 25.94, from 14.77 to 27.82 points; share in the band 0.000; share at or above ours 0.700
+TEST outcome in levels moves the main number by more than 0.5: 4.18: PASSED

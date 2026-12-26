@@ -1,0 +1,13 @@
+variant	r2_scores_alone	r2_baseline	r2_full	added_points
+frozen	0.3441	0.5617	0.8189	25.7156
+scores: simple mean	0.2843	0.5617	0.8157	25.402
+SML: mean score instead of its spread	0.3544	0.5617	0.8198	25.8085
+without Arntz et al.	0.2777	0.5617	0.813	25.1259
+skills: employment-weighted profiles	0.3441	0.6009	0.8249	22.3961
+skills: components of single occupations	0.3441	0.5638	0.8379	27.405
+education: bachelor's degree or higher	0.3441	0.6024	0.8185	21.6023
+education: simple mean	0.3441	0.6241	0.8198	19.5675
+TEST outcome in levels, not logs	0.056	0.0516	0.0933	4.1767
+lasso, penalty 0.0001	0.3441	0.5617	0.8188	25.7115
+lasso, penalty 0.001	0.3438	0.5615	0.8169	25.5437
+lasso, penalty 0.01	0.3305	0.5484	0.7748	22.6405

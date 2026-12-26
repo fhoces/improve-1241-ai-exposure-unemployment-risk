@@ -1,0 +1,66 @@
+FROZEN Fri Dec 25 17:57:42 PST 2026
+Study: Frank, Ahn, Moro, "AI exposure predicts unemployment risk" (preprint arXiv 2308.02624v1, 4 August 2023; the article in PNAS Nexus could not be opened).
+
+MAIN NUMBER
+The added share of the variation in log10 unemployment risk that the 11 exposure scores explain over the baseline: 18.3 percentage points
+(R2 0.762 of Model 3 minus R2 0.579 of Model 2, Figure 2B, page 8, and the text beside it).
+Match rule: within 4 percent of 18.3 (17.57 to 19.03), same direction. BUT if the placebo below (scores shuffled across the 22 groups, 200 draws)
+falls in that band in more than 5 percent of the draws, the band passes a wrong variant, and the number must then round to 18.3.
+Checks, not the main number: R2 of Model 1 (scores alone) 0.291; Model 2 0.579; Model 3 0.762; N 140,274; the 8 single-study models of the first
+SI table of section 5 (R2 0.028, 0.018, 0.001, 0.107, 0.023, 0.007, 0.012, 0.089); ten components carry 96 percent of the skill variation.
+Level by the round note: 6 on a match (the outcome is a processed file of the authors, so 7 is not possible), 5 on a miss.
+
+IS EMPLOYMENT BY STATE NEEDED? No. It enters only the outcome, which the authors post ready made. The regressors vary by occupation group (and year for the
+controls) and need at most national weights. The paper calls the education control "national". No state table is used.
+
+INPUTS (addresses and sha256 in inputs/SOURCES.tsv)
+risk/demoData_unemploymentRisk.csv; onet/db_15_0 to db_25_0 (.0 releases); aa/autoScores.csv; felten; sml/SML_score.csv; webb (two files); arntz; crosswalk
+(ISCO-08 to SOC 2010); bls/national_M2016_dl.xlsx (national employment, May 2016).
+
+OUTCOME: log10 of the column "Unemployment Risk", all rows, no weights. Rows with zero or missing risk would be dropped and counted (there are none).
+
+SCORES (11, do not change over time), six-digit SOC occupation:
+ 1-3 Acemoglu and Autor computer use, routine cognitive, routine manual: columns normComputer, normalized_r_cog, normalized_r_man of autoScores.csv, a public
+     file of another study (Eloundou et al.), first row per occupation.
+ 4 Frey and Osborne probability: column freyOsborne of the same file (653 of 737 occupations have one).
+ 5 Arntz, Gregory, Zierahn: occupation-based automation potential, 2-digit ISCO-08, from the authors' 2017 file; to SOC by the crosswalk, simple mean over
+   the ISCO groups of a SOC occupation. The 2016 paper that the study cites has no such file: a gap, marked.
+ 6 O*NET degree of automation: Work Context element 4.C.3.b.2, scale CX, release 21.0.
+ 7 Suitability for machine learning: SML_score.csv, column sdmSML. Reason: see "seen before". Variant: mSML.
+ 8 Felten, Raj, Seamans 2018: avg_wtd_impact.
+ 9-11 Webb AI, robot, software percentiles by occ1990dd, to SOC by his file onet_to_occ1990dd.
+ Values by 8-digit O*NET code become 6-digit by a simple mean.
+SCORE OF A MAJOR GROUP: mean over its detailed occupations weighted by national employment of May 2016, over the occupations that have a score. The paper does not state
+ this step; its only stated aggregation (SI equation 1) uses employment shares. Variant: simple mean.
+
+CONTROLS
+ Skills: elements with scale IM in Knowledge, Skills, Abilities, Work Activities (161 elements), (x-1)/4, release 15.0 for 2010 up to 25.0 for 2020. Simple mean over the
+  6-digit occupations of a major group, by year (22 x 11 = 242 profiles). Principal components of the pooled 242 profiles, centred, not standardised, first ten.
+  Reason for the group level: the paper says 96 percent for ten components; group profiles give 95.1, single occupations 77.9.
+  Variant: employment-weighted profiles (93.6); components from single occupations then averaged.
+ Education: O*NET Required Level of Education (scale RL), category 6 (bachelor's degree) alone, share, same release as the skills, employment-weighted mean. Variant: 6 and above.
+ Year, month (1 to 12) and state (50) as separate sets of dummies.
+MODEL: ordinary least squares, all rows equal, every variable (dummies not) centred and divided by its standard deviation over the 140,274 rows. R2, not adjusted (equal at three digits).
+ The captions say lasso. The penalty is not stated, so it cannot be repeated; least squares is the limit of a small penalty and needs no further choice.
+ Variant: lasso with penalties 0.0001, 0.001, 0.01 (1/(2n) RSS + penalty * sum of absolute values), dummies penalised too, all columns standardised.
+
+WHAT TO EXPECT FROM THE DESIGN (said before the result)
+ The scores differ only between 22 groups. Eleven scores, ten components and the education share are 22 columns, so together they come close to a full set of occupation
+ effects. Model 3 can then hardly depend on how the scores are made; Model 2 does depend on how the components are made. So the 18.3 points measure in part how much
+ between-group variation the ten components leave over. Diagnostics, marked as such: a model with 22 occupation effects and the same dummies; the placebo.
+PLACEBO: the 11 scores of a group are given to another group at random (whole rows permuted, seed 1241, 200 draws), Model 3 refitted.
+TESTS THAT MUST FAIL: outcome in levels instead of logs must move the main number by more than 0.5 points; one tenth of the rows removed must trip the row count; an
+ input with a changed byte must trip the sha256 check; a missing file must stop the run.
+
+SEEN BEFORE THIS NOTE
+ The printed numbers above and Figure 2B with its coefficients. No regression was run by me, and an earlier helper left no regression result. Seen from inputs only: with national weights, management
+ occupations alone (group 11) come close to the 2016 state medians in the authors' state file demoData_automationByState.csv (computer use 0.684 and 0.667, Frey and Osborne 0.143 and
+ 0.142, Felten 3.66 and 3.61, Webb AI 67.3 and 66.6, software 46.6 and 46.0). National means over all occupations do not (Webb AI 42, Frey and Osborne 0.60). On that basis: SML is
+ sdmSML (0.567 and 0.568; the mean score gives 3.49, or 0.62 rescaled); education is category 6 alone (0.425 and 0.416; with higher degrees 0.67), and its yearly course follows the
+ yearly O*NET releases to 2017. Degree of automation (0.34 and 0.22) and Arntz et al. (0.26 and 0.16) are not matched: gaps, marked. That state file is no regressor here.
+ No BLS table by state was opened. The crosswalk is a BLS table that sits in the package of another study already on file.
+
+ADDED 2026-12-25, SECOND CHECK (nothing above was changed)
+ The answer "No" on employment by state is not right for the scores. Figure 5A of the paper reports coefficients of single scores within one major group, with month, year and state
+ controls. A score with one value per group could not have such a coefficient, so the authors' scores differ by state or year inside a group. The state tables are not on file, so the
+ national weights stay and the gap is marked. No choice was changed.
