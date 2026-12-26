@@ -1,0 +1,7 @@
+choice	place in the paper	option chosen	reason
+score of a major group by state and year	not stated; SI equation 1 defines state scores by employment shares	group 11 rule of the authors' state file: employment shares of the group, occupations without a score add 0, codes as listed	best of 24 candidates against the authors' state file (median relative error 0.0063)
+year of the employment table	not stated	May of the same year for all months	the calibration: same-year weights fit better than fixed 2016 weights
+suppressed employment counts	not stated	row left out of every sum	rule written before the run
+codes of SOC 2000 and SOC 2018	not stated	as listed (calibration); mapped version is a named variant	the calibration preferred codes as listed (0.0063 against 0.0131)
+8-digit to 6-digit	not stated	simple mean (as version 1)	the calibration: .00 code only fits worse
+states	140,274 rows of 50 states	the 50 states; DC and territories left out	the outcome file has 50 states

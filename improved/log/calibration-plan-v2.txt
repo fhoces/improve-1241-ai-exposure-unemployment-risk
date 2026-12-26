@@ -1,0 +1,23 @@
+CALIBRATION PLAN, written Sat Dec 26 00:57:03 PST 2026 before any fit is computed. No regression on the risk file has been run for version 2.
+
+Target: the authors' file demoData_automationByState.csv, 549 rows (state, year), 11 score columns (the 12th column, ONET Education %college,
+is a control and is reported apart, not used for the choice).
+Seen before this plan (from the file alone): most rows have month 1 and lie near the national scores of management occupations (group 11);
+rows of CA and CT lie elsewhere (CA near a computer or office group, CT near business occupations); CA 2018 is about 1/24 of the others;
+many 2019 and 2020 rows are lower than 2018 by 10 to 20 percent; CA rows of 2010 and 2011 differ from 2012 on (Webb AI 61 against 84).
+
+Candidates (24 = 2 levels x 6 aggregations x 2 digit rules), all with the scores of single occupations of the first version:
+ level      G11 = major group 11 of the state; ALL = all occupations of the state
+ aggregation
+   A1 same-year state weights, weighted mean over the table rows that have the score (codes mapped by the four rules)
+   A2 fixed weights of May 2016, otherwise as A1 (no change over years)
+   A3 same-year weights, sum of employment x score over the rows with a score, divided by the employment of all rows with a count
+   A4 as A3, divided by the published major-group count of the table (for ALL: the sum of the 22 major-group counts)
+   A5 as A1, codes used as listed, nothing mapped (a code that is not a SOC 2010 code has no score)
+   A6 as A3, codes used as listed, nothing mapped
+ digits     D1 = 8-digit O*NET values to 6 digits by a simple mean (first version); D2 = the .00 code only
+Fit of a candidate: for each of the 6,039 cells, |ours - theirs| / |theirs|. Primary: the median over all cells. Secondary: share of cells within
+1 percent, and the median by column. The candidate with the lowest primary is chosen. Ties within 0.001: the simpler (A1 before others, D1 before D2).
+If the best primary is above 0.05 (no candidate fits), the rule of the brief applies: A1, D1, level by group.
+Whatever the level that fits best (G11 or ALL), the regression uses the aggregation at the level of each major group (state x year x group):
+the outcome is by group, and the state file shows one group (or the state) only.

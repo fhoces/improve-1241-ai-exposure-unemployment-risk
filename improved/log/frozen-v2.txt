@@ -1,0 +1,79 @@
+FROZEN, VERSION 2: Sat Dec 26 00:59:59 PST 2026
+Study: Frank, Ahn, Moro, "AI exposure predicts unemployment risk" (arXiv 2308.02624v1). The first version's note log/frozen.txt stands; this note lists only what differs.
+No regression on the risk file has been run for version 2 when this note is written.
+
+1. WHAT DIFFERS FROM log/frozen.txt: ONLY THE 11 SCORES
+ Version 1: one value per major group (national weights of May 2016). Version 2: one value per state, year and major group.
+ Employment: column TOT_EMP of the detailed rows of the BLS OEWS state tables, May 2010 to May 2020 (inputs/oews_state, hashes in SOURCES.tsv),
+ the 50 states only. The table of May of year t serves all 12 months of year t. Suppressed counts ("**"): the row is left out of every sum
+ (1,131 to 1,544 of about 34,000 rows a year). Scores of single occupations: exactly those of version 1 (code/build.py, occupation_scores).
+ AGGREGATION (chosen by the calibration, item 2):
+   score_k(s, t, g) = sum over the detailed rows c of group g in state s, table of year t, whose code is a SOC 2010 code with a value of
+   score k, of emp(c) * score_k(c), divided by the sum of emp(c) over ALL detailed rows of g in s and t that have a count.
+   Codes are used as listed in the table, not mapped: a row whose code is not a SOC 2010 code with a score adds 0 to the numerator and its
+   employment to the denominator. 8-digit O*NET values become 6-digit by a simple mean (as version 1). This is equation 1 of the
+   supplement (employment shares), applied within a major group.
+ Rows of the outcome whose (state, year, group) has no score are dropped and counted (none expected).
+ Kept from version 1 without change: outcome (log10 risk, all 140,274 rows), controls (ten components of group skill profiles by year,
+ bachelor share by group and year, both with national weights of May 2016; year, month and state dummies), least squares, every
+ variable centred and divided by its standard deviation, R2 not adjusted.
+
+2. CALIBRATION (log/calibration-plan-v2.txt, written before the fits; out/v2/calibration.tsv)
+ 24 candidates against all 549 rows and 11 score columns of the authors' state file. Median relative error over the 6,039 cells:
+   G11 A6 D1 (group 11; all-employment denominator; codes not mapped; 8-digit mean)  0.0063, 58.2 percent of cells within 1 percent  CHOSEN
+   G11 A3 D1 (the same with codes mapped by the four rules)                         0.0131, 47.1 percent
+   G11 A4 D1 (published major-group count as denominator, mapped)                    0.0216, 39.5 percent
+   G11 A1 D1 (weighted mean over occupations with a score, mapped)                   0.0267, 20.0 percent
+   G11 A2 D1 (fixed 2016 weights)                                                    0.0364;  every ALL candidate (all occupations of a state) above 0.96.
+ So the file is group 11 (management) by state and year, and its scores are shares of the group's whole employment.
+ By column (chosen candidate): Webb (3), Frey and Osborne at 0.000; computer use 0.006, routine cognitive 0.018, routine manual 0.006,
+ Felten 0.005, SML 0.013. Arntz et al. 0.84 and degree of automation 9.6: these two columns are not matched under any candidate (their
+ scores of single occupations differ from ours; already gaps in version 1). Rows of CA and CT lie off group 11 under every candidate.
+ The choice uses the fit alone. The risk file and no R2 entered it.
+ Note the consequence: the authors' own codes are taken as listed, so the SOC 2018 codes of 2019 and 2020 and the SOC 2000 codes of
+ 2010 and 2011 lower their scores. Our mapping (rules 1 to 4 in code/build_v2.py) loses 0 to 2.0 percent of employment a year; it is the
+ named variant A3, not the main number.
+
+3. MATCH RULE AND LEVEL (unchanged): within 4 percent of 18.3 (17.57 to 19.03), same direction. If the placebo below falls in that band in more
+ than 5 percent of its draws, the number must round to 18.3. Level: 6 on a match, 5 on a miss. Version 1 stays on file at 25.72 whatever
+ version 2 gives; the level follows the frozen main number of version 2 only if it matches.
+
+4. PLACEBO FOR VERSION 2: the 11 scores of group g in every state and year are replaced by those of group pi(g) in the same state and year
+ (pi a random permutation of the 22 groups, seed 1241, 200 draws); Model 3 refitted; share of draws in the band.
+
+5. CHECKS BESIDE THE MAIN NUMBER (as version 1): R2 of Models 1, 2 (unchanged by construction), 3; N; the 8 single-score R2 of the supplement
+ (the Acemoglu and Autor family and Webb family as three-score models, as version 1); education alone is a control and unchanged.
+ FIGURE CHECK, read from a figure: Figure 5A is a colour map with a scale of plus or minus 0.06 and cannot be read as numbers. Figure 5C can:
+ for each year, log10 risk on the three Acemoglu and Autor scores with state and month dummies, all variables centred and standardised within
+ the year. Read (about plus or minus 0.02): computer use 0.04 0.02 0.02 0.05 0.08 0.13 0.18 0.16 0.08 0.07 -0.16; routine cognitive
+ -0.12 -0.11 -0.13 -0.135 -0.135 -0.165 -0.18 -0.17 -0.18 -0.18 -0.13; routine manual 0.25 0.21 0.22 0.23 0.235 0.295 0.33 0.28 0.185
+ 0.175 0.015 (2010 to 2020). Reported for version 1 and version 2: the 33 pairs, the share with the same sign, and the correlation. Not part
+ of the level.
+
+6. NAMED VARIANTS (diagnostics, not the main number): A3 (codes mapped); A1 (mean over scored occupations, mapped); A2 (fixed 2016 weights,
+ no change over years); version 1's national scores run through the version 2 program (must give 25.72: a consistency test).
+ Diagnostic: Model 3 plus 22 group effects, to show how much of the added share is between groups.
+
+7. WHAT THE DESIGN IMPLIES (said before the run): with scores that vary by state and year inside a group, the 11 regressors are no longer a
+ function of the group alone. The bound of version 1 (R2 0.841 for 22 group effects with the controls, so at most 28.0 added points) no longer
+ caps Model 3: the scores can now also explain variation within a group across states and years. Within-group variation of the scores is
+ small next to between-group variation (the state file's standard deviation within a state over years is about 1 to 5 percent of the mean),
+ so I expect Model 3 near version 1, and the added points near 25.7 unless the within-group part matters. Model 1 can move more.
+
+8. TESTS THAT MUST FAIL: a changed byte in a state table trips the hash check; a missing state table stops the run; one tenth of the outcome
+ rows removed trips the row count; the outcome in levels moves the main number by more than 0.5 points; scores of a wrong group (placebo) are
+ reported; version 1 scores through the version 2 program must give 25.72 (if not, the program is wrong).
+
+9. SEEN BEFORE THIS NOTE: all results of version 1 (main 25.72; Model 1 0.344, Model 2 0.562, Model 3 0.819; placebo 14.8 to 27.8); the
+ calibration fits above; the authors' state file; Figure 5 of the paper (page 12). No regression with version 2 scores was run.
+
+10. THE LEAD'S READING (Figure 5A needs scores that vary inside a group): it holds as far as the paper goes. Figure 5A runs one regression per
+ group and score "controlling for skills, month, year, and state"; a score with one value per group would be a constant there. What could break
+ it: the paper never states how group scores are made (equation 1 of the supplement defines employment-share scores for states, for the
+ separation analysis); and the text speaks of "the year that scores became available" (Figure 4D) and marks "Year Published" in Figure 5C, so
+ scores could vary by year through availability instead of state weights. The authors' state file rules out the second reading for group 11:
+ its scores differ by state in every year, including years before publication.
+
+ADDED Sat Dec 26 01:10:25 PST 2026, after the run (nothing above changed): two details not written before. In the placebo, a (state, year, group) cell that has
+no score after the swap takes the column mean. In the named variants A1 and A2, rows with a missing score (156 and 75) take the column mean.
+The main number has no missing cell.

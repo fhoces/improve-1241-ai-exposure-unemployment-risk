@@ -1,0 +1,7 @@
+variant	r2_scores_alone	r2_baseline	r2_full	added_points
+frozen: A6, group 11 rule by state and year	0.2855	0.5617	0.7863	22.4583
+A3: codes mapped (rows with a missing score set to the mean: 0)	0.2808	0.5617	0.7846	22.2861
+A1: mean over scored occupations, codes mapped (rows with a missing score set to the mean: 156)	0.2979	0.5617	0.7892	22.7473
+A2: fixed May 2016 weights (rows with a missing score set to the mean: 75)	0.2974	0.5617	0.7787	21.6985
+version 1 national scores through this program	0.3441	0.5617	0.8189	25.7156
+TEST outcome in levels, not logs	0.0643	0.0516	0.0944	4.2875

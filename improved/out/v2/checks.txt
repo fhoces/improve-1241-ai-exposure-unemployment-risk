@@ -1,0 +1,22 @@
+MAIN added points (version 2): ours 22.46, printed 18.3; band 17.57 to 19.03: FAILED; rounds to the printed digits: FAILED; rule in force: rounding (the placebo passes the band too often): FAILED
+rows: ours 140274, printed 140274: PASSED
+r2_scores_alone: ours 0.2855, printed 0.291, within 4 percent: PASSED
+r2_baseline: ours 0.5617, printed 0.579, within 4 percent: PASSED
+r2_full: ours 0.7863, printed 0.762, within 4 percent: PASSED
+pca_ten_share: ours 0.9508, printed 0.960, within 4 percent: PASSED
+r2_acemoglu_autor: ours 0.0867, printed 0.028, within 4 percent: FAILED
+r2_college: ours 0.0222, printed 0.018, within 4 percent: FAILED
+r2_frey_osborne: ours 0.0007, printed 0.001, within 4 percent: FAILED
+r2_arntz: ours 0.0432, printed 0.107, within 4 percent: FAILED
+r2_degree_automation: ours 0.0213, printed 0.023, within 4 percent: FAILED
+r2_sml: ours 0.0062, printed 0.007, within 4 percent: FAILED
+r2_felten: ours 0.0068, printed 0.012, within 4 percent: FAILED
+r2_webb: ours 0.0846, printed 0.089, within 4 percent: FAILED
+TEST version 1 scores through this program give version 1's 25.72: 25.72: PASSED
+TEST outcome in levels moves the main number by more than 0.5: 4.29: PASSED
+CALIBRATION chosen G11 A6 D1: median relative error 0.0063, cells within 1 percent 0.582 (all 24 candidates in calibration.tsv)
+DIAGNOSTIC share of score variance inside groups (mean of 11 scores): 0.1963
+DIAGNOSTIC Model 3 plus 22 group effects: 0.8450; group effects and controls alone: 0.8413
+DIAGNOSTIC placebo (groups permuted inside state and year), 200 draws: mean 18.68, from 7.13 to 25.40; share in the band 0.135; share at or above ours 0.170
+FIGURE 5C (read from a figure) v1: same sign 0.85 of 33; correlation 0.96; within 0.05: 0.61
+FIGURE 5C (read from a figure) v2: same sign 0.88 of 33; correlation 0.98; within 0.05: 0.64

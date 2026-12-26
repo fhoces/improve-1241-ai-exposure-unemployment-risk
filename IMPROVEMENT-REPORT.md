@@ -7,15 +7,16 @@
 | Version used | Preprint, arXiv 2308.02624, version 1 (August 2023), https://arxiv.org/abs/2308.02624. The article is PNAS Nexus 4(4), pgaf107, https://doi.org/10.1093/pnasnexus/pgaf107 |
 | Census score before | 4 of 7: the authors posted the unemployment risk data, but no code |
 | Census score after | 5 of 7: code written by the census project runs from the authors' data and public scores, and the main number does not come out; mark "our code" |
-| Date | 25 December 2026 |
-| Done by | Claude Opus 5.6 (code, checks, report), under the census project's improvement protocol |
-| Cost | 5.76 dollars at API list prices: 1.91 for the searches, the code and its checks and 3.85 for the second check and this repository |
+| Date | 25 December 2026; second version 26 December 2026 |
+| Done by | Claude Opus 5.6 (code, checks, report), under the census project's improvement protocol; second version by Claude Opus 5.5, checked by a separate agent |
+| Cost | 11.75 dollars at API list prices: 5.76 for the first version (1.91 for the searches, the code and its checks, 3.85 for the second check and this repository) and 5.99 for the second version (3.27 for the code and its checks, 2.72 for its second check) |
 
 ## 1. Summary
 The authors posted their data on unemployment risk, but not the exposure scores by occupation group, the skill components or any code. We collected the scores and the O*NET releases from public files and wrote the regressions.
 The exposure scores add 25.7 percentage points to the explained variation here, against 18.3 in the paper, so the main number is a miss.
 The baseline is close (56.2 percent here, 57.9 in the paper). The full model explains more here (81.9 against 76.2 percent).
 One input is not the one the paper points to. We weight by national employment, so each occupation group has one score. The paper's Figure 5 implies scores that also differ by state or year. The gap may come from this.
+A second version (26 December 2026, section 10) gives each group scores by state and year, weighted by the BLS state employment tables of May 2010 to May 2020. The scores then add 22.5 points: closer to 18.3, but still a miss, so the level stays 5.
 
 ## 2. What the authors published
 - Repository https://github.com/mrfrank8176/unemploymentRisk, last changed in December 2022: a readme and two data files. One holds unemployment risk by state, month and major occupation group
@@ -109,3 +110,59 @@ The first command takes about one minute.
 - `test/`: the tests that must fail, and the second version of the main numbers.
 - `log/frozen.txt`: the choices written before any regression, with one dated correction at the end.
 - `inputs/SOURCES.tsv`: the list of inputs. The inputs themselves are not included.
+
+## 10. Second version with state employment (26 December 2026)
+The project lead asked for a second version in which the exposure scores differ by state and year inside a major occupation group, as Figure 5A of the paper implies.
+It uses the BLS state employment tables of May 2010 to May 2020 (OEWS), downloaded by the project lead in a browser. Everything else is as in the first version.
+
+**Calibration, before any regression.** The authors' state file holds 11 scores for each state and year (549 rows). We compared 24 ways of building scores, written down in advance,
+against all 549 rows and 11 columns, and chose by that fit alone. The best one: management occupations (group 11) of the state and year, each occupation's score times its share of the
+group's employment, with occupations that have no score counted in the employment and adding nothing to the score, and codes taken as the table lists them. This is equation 1 of the
+supplement applied inside a group. 58 percent of all cells agree within 1 percent, and the median gap is 0.6 percent. The scores of Webb and of Frey and Osborne agree almost exactly.
+Two scores (Arntz et al., degree of automation) do not agree under any of the 24 ways, as in the first version. Averages over all occupations of a state fit far worse (median gap about 100 percent).
+So the state file is the management group by state and year, and the regression uses the same rule for each of the 22 groups.
+
+| Number | Version 2 | Version 1 | Paper | V2 within 4 percent |
+|---|---|---|---|---|
+| Points added by the scores (main number) | 22.5 | 25.7 | 18.3 | no |
+| Rows | 140,274 | 140,274 | 140,274 | yes |
+| R2, scores alone (Model 1) | 0.286 | 0.344 | 0.291 | yes |
+| R2, baseline (Model 2, unchanged) | 0.562 | 0.562 | 0.579 | yes |
+| R2, baseline and scores (Model 3) | 0.786 | 0.819 | 0.762 | yes |
+| R2, Acemoglu and Autor | 0.087 | 0.080 | 0.028 | no |
+| R2, share with a bachelor's degree (control, unchanged) | 0.022 | 0.022 | 0.018 | no |
+| R2, Frey and Osborne | 0.0007 | 0.013 | 0.001 | no (rounds to 0.001) |
+| R2, Arntz et al. | 0.043 | 0.041 | 0.107 | no |
+| R2, degree of automation | 0.021 | 0.029 | 0.023 | no |
+| R2, suitability for machine learning | 0.006 | 0.001 | 0.007 | no |
+| R2, Felten et al. | 0.007 | 0.043 | 0.012 | no |
+| R2, Webb | 0.085 | 0.102 | 0.089 | no (5 percent off) |
+
+- The main number is still a miss: 22.5 points against 18.3. The level stays 5. Model 1 and Model 3 now fall within 4 percent of the paper, and six of the seven single-score values move closer (Acemoglu and Autor moves away; the education control is unchanged). (Corrected at the second check: this line first said five closer and two away.)
+- Before the run we said that the bound of the first version (84.1 percent with one effect for each group) no longer caps the result. In fact Model 3 stays below it (78.6 percent). Adding 22 group effects
+  to Model 3 gives 84.5 percent: most of what the scores add is still the difference between groups. About a fifth of the variation of the scores is inside groups.
+- Placebo: each group was given the state and year scores of another group at random, 200 times. The shuffled scores add 18.7 points on average (7.1 to 25.4), and 17 percent of the draws add at
+  least as much as the true scores. 13.5 percent of the draws fall within 4 percent of 18.3, so by the rule frozen in advance the number had to round to 18.3. It does not either way.
+- Other ways of building the state scores, named in advance: codes mapped to SOC 2010 22.3 points; a mean over occupations with a score 22.7; fixed weights of May 2016 21.7.
+- Figure 5C, read from a figure (about plus or minus 0.02): yearly coefficients of the three Acemoglu and Autor scores. With version 2, 29 of 33 have the sign of the figure and the correlation
+  is 0.98 (version 1: 28 of 33, 0.96). In version 2 the routine manual coefficient falls in 2019, in the figure in 2018. Figure 5A is a colour map and cannot be read as numbers.
+- Code lists: the tables of 2010 and 2011 use some SOC 2000 codes, those of 2019 and 2020 SOC 2018 codes. Our mapping (O*NET 2009 to 2010 crosswalk, BLS 2010 to 2018 crosswalk, and a rule for
+  the tables' combined codes) loses at most 2.0 percent of employment in a year (2010 and 2011), 0.5 percent in 2012 and 2013, and 0.2 percent in 2019 and 2020. The calibration preferred codes as listed,
+  without the mapping; the mapped version is a named variant.
+- Counts that the tables suppress are left out of every sum (about 4 percent of the rows of a year).
+- Tests that must fail do fail: a missing state table, a changed byte in a state table, a tenth of the rows removed, the outcome in levels. The scores of version 1 run through the new program give 25.72, the
+  number of version 1. A run from a clean copy gives the same files.
+- Still not rebuilt: the unemployment risk itself; the step that turns 18.3 into a match; the two scores that do not match the authors' state file; the lasso penalty; the cross-validation and the state results.
+- Files: `code/build_v2.py`, `code/run_v2.py` (one command: `python3 -I code/run_v2.py <inputs folder>`), `test/run_tests_v2.sh`, `log/frozen-v2.txt`, `log/calibration-plan-v2.txt`, outputs in `out/v2/`.
+  The scores by state, year and group are written only to `out/v2/private/` and are not in the repository.
+- New inputs (addresses and sha256 in `inputs/SOURCES.tsv`): the OEWS state tables of May 2010 to May 2020, https://www.bls.gov/oes/tables.htm, by browser; the O*NET-SOC 2009 to 2010
+  crosswalk, https://www.onetcenter.org/taxonomy/2010/walk.html; the BLS 2010 to 2018 SOC crosswalk, https://www.bls.gov/soc/2018/, of which the run used the copy in the published package of another study.
+
+**Second check of the second version (26 December 2026).** A second helper, who did not build this version, first wrote its own program from the frozen notes, the paper and the inputs only, before opening ours.
+It finds the same calibration (median gap 0.63 percent, 58.2 percent of cells within 1 percent, the same rule chosen) and the same main number: 22.46 points (Models 1, 2 and 3: 0.286, 0.562, 0.786).
+Version 1 through that program gives 25.73. Our program, run again from a clean copy, gives the same files, and version 1 still gives 25.716. The calibration is computed before the risk file is read.
+A planted error (each year given the employment table of the year before) moved the main number to 22.19, worsened the calibration fit (median gap 1.6 percent) and tripped the row check and the version 1 test.
+One error in the text was corrected: the count of single-score values that move closer (six, not five). The main number did not move.
+Two points for readers. First, with codes taken as the tables list them, occupations without a score carry about 4 percent of employment in 2012 to 2018, 10 percent in 2010 and 2011, and 21 percent
+in 2019 and 2020 (Frey and Osborne: 13 and 26 percent). The scores of 2019 and 2020 are therefore lower, as in the authors' state file; mapping the codes gives 22.29 points instead.
+Second, Figure 2B shows a coefficient for the share with a bachelor's degree in Model 1, so the paper's Model 1 includes it. Ours leaves it out; with it, Model 1 is 0.298 (paper 0.291). The main number does not use Model 1.

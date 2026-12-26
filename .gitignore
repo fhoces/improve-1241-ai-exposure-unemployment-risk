@@ -7,3 +7,4 @@ __pycache__/
 improved/inputs/*
 !improved/inputs/SOURCES.tsv
 improved/out/group_scores.tsv
+improved/out/v2/private/
