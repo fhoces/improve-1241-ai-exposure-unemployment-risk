@@ -166,3 +166,7 @@ One error in the text was corrected: the count of single-score values that move 
 Two points for readers. First, with codes taken as the tables list them, occupations without a score carry about 4 percent of employment in 2012 to 2018, 10 percent in 2010 and 2011, and 21 percent
 in 2019 and 2020 (Frey and Osborne: 13 and 26 percent). The scores of 2019 and 2020 are therefore lower, as in the authors' state file; mapping the codes gives 22.29 points instead.
 Second, Figure 2B shows a coefficient for the share with a bachelor's degree in Model 1, so the paper's Model 1 includes it. Ours leaves it out; with it, Model 1 is 0.298 (paper 0.291). The main number does not use Model 1.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change.
