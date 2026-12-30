@@ -5,8 +5,8 @@
 | Study | AI exposure predicts unemployment risk: A new approach to technology-driven job loss |
 | Authors | Morgan R. Frank, Yong-Yeol Ahn and Esteban Moro, 2025 |
 | Version used | Preprint, arXiv 2308.02624, version 1 (August 2023), https://arxiv.org/abs/2308.02624. The article is PNAS Nexus 4(4), pgaf107, https://doi.org/10.1093/pnasnexus/pgaf107 |
-| Census score before | 4 of 7: the authors posted the unemployment risk data, but no code |
-| Census score after | 5 of 7: code written by the census project runs from the authors' data and public scores, and the main number does not come out; mark "our code" |
+| Census score before | 3 of 6: the authors posted the unemployment risk data, but no code |
+| Census score after | 4 of 6: code written by the census project runs from the authors' data and public scores, and the main number does not come out; mark "our code" |
 | Date | 25 December 2026; second version 26 December 2026 |
 | Done by | Claude Opus 5.6 (code, checks, report), under the census project's improvement protocol; second version by Claude Opus 5.5, checked by a separate agent |
 | Cost | 11.75 dollars at API list prices: 5.76 for the first version (1.91 for the searches, the code and its checks, 3.85 for the second check and this repository) and 5.99 for the second version (3.27 for the code and its checks, 2.72 for its second check) |
@@ -16,7 +16,7 @@ The authors posted their data on unemployment risk, but not the exposure scores 
 The exposure scores add 25.7 percentage points to the explained variation here, against 18.3 in the paper, so the main number is a miss.
 The baseline is close (56.2 percent here, 57.9 in the paper). The full model explains more here (81.9 against 76.2 percent).
 One input is not the one the paper points to. We weight by national employment, so each occupation group has one score. The paper's Figure 5 implies scores that also differ by state or year. The gap may come from this.
-A second version (26 December 2026, section 10) gives each group scores by state and year, weighted by the BLS state employment tables of May 2010 to May 2020. The scores then add 22.5 points: closer to 18.3, but still a miss, so the level stays 5.
+A second version (26 December 2026, section 10) gives each group scores by state and year, weighted by the BLS state employment tables of May 2010 to May 2020. The scores then add 22.5 points: closer to 18.3, but still a miss, so the level stays 4.
 
 ## 2. What the authors published
 - Repository https://github.com/mrfrank8176/unemploymentRisk, last changed in December 2022: a readme and two data files. One holds unemployment risk by state, month and major occupation group
@@ -67,7 +67,7 @@ All choices and the match rule were written down before any regression was run. 
 - A run from a clean copy gives the same files.
 
 ## 5. What it does not do
-- It does not build the unemployment risk again from the reports of the state unemployment offices. It uses the authors' file. Level 7 is therefore out of reach.
+- It does not build the unemployment risk again from the reports of the state unemployment offices. It uses the authors' file. Level 6 is therefore out of reach.
 - It does not cover the cross-validation, the state results on job separations or the results on skill change.
 - It does not use employment by state. Figure 5A of the paper reports coefficients of single scores within one occupation group. That needs scores that differ by state or year inside a group. The likely source is
   employment by state, year and detailed occupation from the BLS, which must be downloaded by hand. The frozen choices had taken these tables as not needed. With them the result could be nearer or farther.
@@ -138,7 +138,7 @@ So the state file is the management group by state and year, and the regression 
 | R2, Felten et al. | 0.007 | 0.043 | 0.012 | no |
 | R2, Webb | 0.085 | 0.102 | 0.089 | no (5 percent off) |
 
-- The main number is still a miss: 22.5 points against 18.3. The level stays 5. Model 1 and Model 3 now fall within 4 percent of the paper, and six of the seven single-score values move closer (Acemoglu and Autor moves away; the education control is unchanged). (Corrected at the second check: this line first said five closer and two away.)
+- The main number is still a miss: 22.5 points against 18.3. The level stays 4. Model 1 and Model 3 now fall within 4 percent of the paper, and six of the seven single-score values move closer (Acemoglu and Autor moves away; the education control is unchanged). (Corrected at the second check: this line first said five closer and two away.)
 - Before the run we said that the bound of the first version (84.1 percent with one effect for each group) no longer caps the result. In fact Model 3 stays below it (78.6 percent). Adding 22 group effects
   to Model 3 gives 84.5 percent: most of what the scores add is still the difference between groups. About a fifth of the variation of the scores is inside groups.
 - Placebo: each group was given the state and year scores of another group at random, 200 times. The shuffled scores add 18.7 points on average (7.1 to 25.4), and 17 percent of the draws add at
